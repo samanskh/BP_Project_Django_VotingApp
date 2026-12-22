@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ heading }} · Film &amp; Series Voting{% endblock %}
+
+{% block content %}
+<h1>{{ heading }}</h1>
+<div class="row g-3">
+    {% for entry in entries %}
+        <div class="col-sm-6 col-lg-4">
+            <article class="card h-100">
+                {% if entry.cover_image %}
+                    <img src="{{ entry.cover_image.url }}" alt="" class="card-img-top" style="height: 300px; object-fit: contain;">
+                {% endif %}
+                <div class="card-body">
+                    <h2 class="h5 card-title">{{ entry.name }}</h2>
+                    <p>{{ entry.points }} vote{{ entry.points|pluralize }}</p>
+                    <form method="post" action="{% url vote_route entry.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary" aria-label="Vote for {{ entry.name }}">Vote</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <p>No titles have been added yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
